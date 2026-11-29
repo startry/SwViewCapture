@@ -35,7 +35,11 @@ class STScrollViewDemoController: UIViewController {
         let url = URL(string: "http://www.startry.com")
         let request = URLRequest(url: url!)
         let webView = WKWebView(frame: CGRect(x: 0, y: 600, width: self.view.frame.size.width, height: 100))
-        webView.load(request)
+        if DemoSmokeTest.usesWebFixture {
+            webView.loadHTMLString(DemoSmokeTest.html, baseURL: nil)
+        } else {
+            webView.load(request)
+        }
             
         orangeView.backgroundColor = UIColor.orange
         redView.backgroundColor = UIColor.red
@@ -64,8 +68,11 @@ class STScrollViewDemoController: UIViewController {
     @objc func didCaptureBtnClicked(_ button: UIButton){
         
         scrollView?.swContentCapture({ (capturedImage) -> Void in
+            DemoSmokeTest.record(capturedImage)
             
-            UIImageWriteToSavedPhotosAlbum(capturedImage!, self, nil, nil)
+            if !DemoSmokeTest.skipsPhotoLibrary {
+                UIImageWriteToSavedPhotosAlbum(capturedImage!, self, nil, nil)
+            }
             
             let vc = ImageViewController(image: capturedImage!)
             self.navigationController?.pushViewController(vc, animated: true)

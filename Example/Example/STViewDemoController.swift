@@ -40,6 +40,7 @@ class STViewDemoController: UIViewController {
     @objc func didCaptureBtnClicked(_ button: UIButton){
         
         view.swCapture { (capturedImage) -> Void in
+            DemoSmokeTest.record(capturedImage)
             let vc = ImageViewController(image: capturedImage!)
             self.navigationController?.pushViewController(vc, animated: true)
         }
