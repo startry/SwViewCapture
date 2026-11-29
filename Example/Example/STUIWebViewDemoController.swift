@@ -22,7 +22,11 @@ class STUIWebViewDemoController: UIViewController {
         webView = UIWebView(frame: view.bounds)
         let url = URL(string: "http://www.startry.com")
         let request = URLRequest(url: url!)
-        webView?.loadRequest(request)
+        if DemoSmokeTest.usesWebFixture {
+            webView?.loadHTMLString(DemoSmokeTest.html, baseURL: nil)
+        } else {
+            webView?.loadRequest(request)
+        }
         
         view.addSubview(webView!)
     }
@@ -30,8 +34,11 @@ class STUIWebViewDemoController: UIViewController {
     // MARK: Events
     @objc func didCaptureBtnClicked(_ button: UIButton){
         webView?.swContentCapture({ (capturedImage) -> Void in
+            DemoSmokeTest.record(capturedImage)
             
-            UIImageWriteToSavedPhotosAlbum(capturedImage!, self, nil, nil)
+            if !DemoSmokeTest.skipsPhotoLibrary {
+                UIImageWriteToSavedPhotosAlbum(capturedImage!, self, nil, nil)
+            }
 //            
 //            let vc = ImageViewController(image: capturedImage!)
 //            self.navigationController?.pushViewController(vc, animated: true)

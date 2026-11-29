@@ -60,6 +60,7 @@ class STCollectionViewDemoController: UIViewController, UICollectionViewDelegate
     @objc func didCaptureBtnClicked(_ button: UIButton){
         
         collectView?.swContentCapture({ (capturedImage) -> Void in
+            DemoSmokeTest.record(capturedImage)
             let vc = ImageViewController(image: capturedImage!)
             self.navigationController?.pushViewController(vc, animated: true)
         })

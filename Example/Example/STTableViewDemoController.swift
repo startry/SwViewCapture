@@ -55,6 +55,7 @@ class STTableViewDemoController: UIViewController, UITableViewDelegate, UITableV
     @objc func didCaptureBtnClicked(_ button: UIButton){
         
         tableView?.swContentCapture({ (capturedImage) -> Void in
+            DemoSmokeTest.record(capturedImage)
             let vc = ImageViewController(image: capturedImage!)
             self.navigationController?.pushViewController(vc, animated: true)
         })
